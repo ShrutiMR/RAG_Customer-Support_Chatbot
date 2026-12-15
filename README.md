@@ -24,6 +24,7 @@ A local Retrieval-Augmented Generation (RAG) chatbot that answers customer-suppo
 ## Project Data
 
 - `app.py` - Streamlit chatbot application
+- `validate_rag.py` - Standalone command-line RAG smoke check
 - `data/` - Everstorm shipping, returns, product-care, sizing, and payment/security PDFs
 - `faiss_index/` - Prebuilt FAISS vector index
 - `eval_results.csv` - Saved evaluation results
@@ -83,6 +84,16 @@ Open the local URL printed by Streamlit, then ask a question such as:
 - How long does shipping take?
 - How do I choose the right product size?
 - How are refunds processed?
+
+## Validate the RAG Chain
+
+With the Python environment activated, Ollama running, and the `gemma3:1b` model installed, run:
+
+```bash
+python validate_rag.py
+```
+
+The script sends three sample questions through the same vector index, embedding model, prompt, and Ollama model as the app. It prints each answer and the retrieved document sources, and fails if retrieval returns no documents or the model returns an empty answer. This is a smoke check, not an automated measure of answer accuracy.
 
 ## How It Works
 
